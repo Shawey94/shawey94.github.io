@@ -14,7 +14,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Xiaowei Yu is an Assistant Professor of Computer Science at Missouri University of Science and Technology, working on AI and AI for science.">
 	<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=17">
+	<link rel="stylesheet" href="assets/css/site.css?v=18">
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
@@ -205,7 +205,36 @@
 
 	<footer>
 		<p>&copy; <span lang="zh">叼着稻草看夕阳</span>. All rights reserved.</p>
-		<div class="counter"><a href="https://info.flagcounter.com/lsIe"><img src="https://s05.flagcounter.com/count2/lsIe/bg_FFFFFF/txt_506268/border_FFFFFF/columns_2/maxflags_6/viewers_0/labels_1/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a></div>
+		<div class="counter"><p><a href="places.html#visitors" id="v-sum">Visitors</a></p></div>
 	</footer>
+	<script>
+		(async () => {
+			const n = (x, one, many) => x.toLocaleString("en-US") + " " + (x === 1 ? one : many);
+			const sum = document.getElementById("v-sum"), list = document.getElementById("v-list");
+			let d;
+			try { d = await (await fetch("https://script.google.com/macros/s/AKfycbxiIUSg4X3_YoDVR71OceDTgzCJOhxSdxPt0aorHxjbMXOVoIY_cFP4pIOWeZZnfBDAFQ/exec")).json(); if (!d.countries) throw 0; }
+			catch { if (list) sum.textContent = "Visitor counts are not available right now."; return; }
+			if (!d.countries.length) { if (list) sum.textContent = "Counting started on December 31, 2026. The first numbers will appear here soon."; return; }
+			const text = n(d.total, "visitor", "visitors") + " from " + n(d.countries.length, "country", "countries");
+			if (!list) { sum.textContent = text; return; }
+			sum.textContent = text + " since December 31, 2026.";
+			const top = Math.max(...d.countries.map(c => c.users));
+			d.countries.forEach(c => {
+				const p = document.querySelector('.world [data-c="' + c.code + '"]');
+				if (!p) return;
+				p.style.stroke = "color-mix(in oklab, var(--juniper) " + Math.round(45 + 55 * Math.sqrt(c.users / top)) + "%, #a9c9c1)";
+				const t = document.createElementNS("http://www.w3.org/2000/svg", "title");
+				t.textContent = c.name + ": " + n(c.users, "visitor", "visitors");
+				p.append(t);
+			});
+			list.replaceChildren(...d.countries.slice(0, 8).map(c => {
+				const li = document.createElement("li"), b = document.createElement("b"), i = document.createElement("span"), s = document.createElement("small");
+				b.textContent = c.name; i.textContent = c.users.toLocaleString("en-US");
+				s.textContent = c.regions.slice(0, 3).map(r => r[0]).join(", ");
+				li.append(b, i, s);
+				return li;
+			}));
+		})();
+	</script>
 </body>
 </html>

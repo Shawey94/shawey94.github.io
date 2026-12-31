@@ -117,6 +117,14 @@ abbr { text-decoration: none; font-weight: 600; }
 #hobbies p { max-width: 42rem; }
 .motto { margin-bottom: .5rem; font-size: 1.25rem; letter-spacing: .1em; color: var(--ink); }
 
+.world { width: 100%; margin: 2rem 0 1.75rem; overflow: visible; }
+.world path { fill: none; stroke: #fff; stroke-width: 5.4; stroke-linecap: round; }
+.world .tiny { stroke: none; }
+.from { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 2.5rem; }
+.from li { display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; align-content: start; padding-top: .6rem; border-top: 1px solid #b9cbcd; }
+.from b { font-weight: 600; }
+.from small { grid-column: 1 / -1; font-size: .9375rem; line-height: 1.4; color: var(--soft); }
+
 footer { max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter) 3rem; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; align-items: end; color: var(--soft); }
 @media (min-width: 74rem) { footer { padding-inline: 0; } }
 
@@ -154,7 +162,9 @@ dialog::backdrop { background: rgb(12 24 28 / .75); }
 	.intro, .inner, main > section:not(.band) { grid-template-columns: minmax(0, 1fr); }
 	.face { width: 9rem; min-height: 0; aspect-ratio: 1; }
 }
+@media (max-width: 52rem) { .from { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 36rem) {
+	.from { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 	.news li, .pubs li, .rows li, .rows li { grid-template-columns: minmax(0, 1fr); }
 	.two, .lists { grid-template-columns: minmax(0, 1fr); }
 	.usmap text { display: none; }
