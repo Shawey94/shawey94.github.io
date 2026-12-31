@@ -33,6 +33,10 @@ sup { font-size: .7em; line-height: 0; }
 .home { font-weight: 700; }
 .top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: 1rem; }
 
+.top .off-duty { padding-left: 1.5rem; border-left: 1px solid var(--rule); }
+.top [aria-current] { font-weight: 700; color: var(--juniper); }
+main + footer { border-top: 1px solid var(--rule); }
+
 .intro { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem 3rem; align-items: stretch; }
 @media (min-width: 74rem) { .intro { padding-inline: 0; } }
 .face { order: -1; position: relative; min-height: 17rem; }
@@ -95,7 +99,7 @@ abbr { text-decoration: none; font-weight: 600; }
 
 .wrap { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
 @media (min-width: 74rem) { .wrap { padding-inline: 0; } }
-.places { margin-top: 1.5rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
 .places .lead { max-width: 42rem; }
 .usmap { width: 100%; margin: 1.5rem 0 1rem; }
 .usmap .off { fill: #fff; }
@@ -150,6 +154,7 @@ dialog::backdrop { background: rgb(12 24 28 / .75); }
 @media (max-width: 52rem) {
 	html { scroll-padding-top: 1rem; }
 	.top { position: static; }
+	.top .off-duty { padding-left: 0; border-left: 0; }
 	.intro, .inner, main > section:not(.band), .outdoors div { grid-template-columns: minmax(0, 1fr); }
 	.face { width: 9rem; min-height: 0; aspect-ratio: 1; }
 	.motto { grid-column: 1; }
