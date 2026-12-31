@@ -54,11 +54,15 @@ h1 span { margin-left: .35em; font-size: .5em; font-weight: 500; letter-spacing:
 .band h3.c2::before { background: var(--ochre); }
 .band h3 + p { margin-top: .35rem; }
 figcaption { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
+svg .gh { font-weight: 700; font-size: 17px; }
+svg .cl { fill: #fff; font-size: 12px; font-weight: 600; }
+.net-n { display: none; }
+@media (max-width: 30rem) { .net-w { display: none; } .net-n { display: block; width: 100%; } }
 svg .e1 { stroke: var(--juniper); stroke-width: 1.2; opacity: .5; }
 svg .e2 { stroke: var(--soft); stroke-width: 1.2; opacity: .55; }
 svg .n1 { fill: var(--juniper); }
 svg .n2 { fill: var(--ochre); }
-svg text { font: 600 19px "Schibsted Grotesk", system-ui, sans-serif; fill: var(--ink); }
+svg text { font: 500 15px "Schibsted Grotesk", system-ui, sans-serif; fill: var(--ink); }
 
 main > section:not(.band) { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem 3rem; }
 main > section:not(.band) + section { border-top: 1px solid var(--rule); }
