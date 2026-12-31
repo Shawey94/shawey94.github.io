@@ -10,6 +10,15 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
+		<style>
+			/* keep the longer menu and the icons visible on laptop screens */
+			@media screen and (min-width: 981px) {
+				#header > header { padding: 1.5em 2em 1em 2em; }
+				#header > header .avatar { width: 7em; margin-bottom: 1em; }
+				#header > nav ul li a { padding: 0.35em 0; }
+				#header > footer { padding: 1em 1em; }
+			}
+		</style>
 	</head>
 	<body class="is-preload">
 
@@ -24,8 +33,11 @@
 				<nav id="nav">
 					<ul>
 						<li><a href="#one" class="active">About Me</a></li>
+						<li><a href="#news">News</a></li>
 						<li><a href="#two">Publications</a></li>
 						<li><a href="#three">Projects</a></li>
+						<li><a href="#lab">Lab</a></li>
+						<li><a href="#teaching">Teaching</a></li>
 						<li><a href="#Reviewer">Professional Activity </a></li>
 						<li><a href="#four">Hobbies</a></li>
 					</ul>
@@ -35,8 +47,9 @@
 						<li><a href="https://twitter.com/shoreway17" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
 						<li><a href="https://www.facebook.com/shoreway.yu.7/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
 					<!--	<li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>  -->
+						<li><a href="https://www.linkedin.com/in/shawey94" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
 						<li><a href="https://github.com/Shawey94" class="icon brands fa-github"><span class="label">Github</span></a></li>
-						<li><a href="mailto:yushoreway@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+						<li><a href="mailto:xych8@mst.edu" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 						<li><a href="https://scholar.google.com/citations?user=Kc1FjToAAAAJ&hl=en" class="icon solid fa-graduation-cap" target="_blank"><span class="label">Google Scholar</span></a></li>
 					</ul>
 				</footer>
@@ -60,35 +73,68 @@
 										</p>
 										 contact me at <a href="mail20:yushoreway@gmail.com">@gmail</a>. </br> can start from a new line-->
 									</header>
-									<p>I received my Ph.D. in CS from UT-Arlington, with a Master's degree from Shanghai Jiao Tong University and a Bachelor's degree from Northwestern Polytechnical University. My research focuses on the intersection of artificial intelligence and brain science, with an emphasis on brain-inspired AI and AI for Biomedical and Health Sciences. My current study covers brain network analysis, classification, domain adaptation/generalization, semi-supervised learning, and LLMs.</p>
-								        <p>I am an Assistant Professor in the CS department at Missouri University of Science and Technology. </p>
+									<p>I am an Assistant Professor in the Department of Computer Science at Missouri University of Science and Technology (Missouri S&amp;T). I received my Ph.D. in Computer Science from the University of Texas at Arlington, my Master's degree from Shanghai Jiao Tong University, and my Bachelor's degree from Northwestern Polytechnical University.</p>
+									<p>My research interests lie broadly in artificial intelligence (AI) and AI for science. I develop AI methods that are efficient, generalizable, and trustworthy, and work with domain scientists to apply them to real scientific problems.</p>
+									<ul>
+										<li><b>AI:</b> brain-inspired AI, foundation models and large language models, multimodal learning, domain adaptation/generalization, semi-supervised learning, state space models, and robust and trustworthy AI.</li>
+										<li><b>AI for Science:</b> neuroscience and brain disorders (e.g., Alzheimer's disease and Lewy body disease), medical imaging and health, astrophysics, and natural hazards such as tornado damage assessment.</li>
+									</ul>
+									<p><b>Email:</b> <a href="mailto:xych8@mst.edu">xych8@mst.edu</a><br />
+									<b>Office:</b> 304 Computer Science Building, Rolla, MO</p>
+								</div>
+							</section>
+
+						<!-- News -->
+							<section id="news">
+								<div class="container">
+									<h3>News</h3>
+									<ul class="alt">
+										<li><b>Dec. 2026</b>: Gave a keynote, "Learning from the Brain: Brain-Inspired Principles for Reliable and Generalizable Biomedical AI," at the AI4BioSig Workshop, IEEE BIBM 2026, Dallas.</li>
+										<li><b>Nov. 2026</b>: Served as Travel Grant Chair of <a href="https://sites.google.com/view/cansec2026/home" target="_blank">CANSec 2026</a> at Missouri S&amp;T, and gave a talk on trustworthy AI that reads real-world data.</li>
+										<li><b>Oct. 2026</b>: Our paper on invariant bases for stable state space dynamics was accepted to <b>NeurIPS 2026</b>. Congratulations to Jiaqian!</li>
+										<li><b>Aug. 2026</b>: Our paper on lexical perturbations and LLM reasoning was accepted to the <b>EMNLP 2026</b> main conference. Congratulations to Jiaqian!</li>
+										<li><b>Aug. 2026</b>: Wenbo Deng joined the group. Welcome!</li>
+										<li><b>Jul. 2026</b>: Chaired a session on AI for tornado damage assessment at the "Inside the Vortex" workshop, Missouri S&amp;T.</li>
+										<li><b>Dec. 2025</b>: Received a Missouri S&amp;T OVCRI Research and Innovation Seed Funding award (PI) for AI-driven data fusion in astrophysics.</li>
+										<li><b>Aug. 2025</b>: Joined Missouri S&amp;T as an Assistant Professor.</li>
+									</ul>
 								</div>
 							</section>
 
 						<!-- Two -->
 							<section id="two">
 								<div class="container">
-									<h3>Publications</h3>
-								<!--	<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer non. Adipiscing cubilia elementum integer lorem ipsum dolor sit amet.</p>  -->
-									<ul class="feature-icons">
-										<p style="margin-bottom: 1px;"> [1] Chen, H.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, et al, 2026. DCMM-Transformer: Degree-Corrected Mixed-Membership Attention for Medical Imaging. AAAI. </p>
-										<p style="margin-bottom: 1px;"> [2] <b>Yu, X.</b>,  Zhang, J., Chen, T., et al, 2025. Domain-Adaptive Diagnosis of Lewy Body Disease with Transferability Aware Transformer. MICCAI. </p>
-										<p style="margin-bottom: 1px;"> [3] <b>Yu, X.<sup>*</sup></b>,  Huang, Z.<sup>*</sup>, and Zhang, Z., 2025. Feature Fusion Transferability Aware Transformer for Unsupervised Domain Adaptation. IEEE/CVF WACV. </p>
-										<p style="margin-bottom: 1px;"> [4] <b>Yu, X.</b>, Zhang, L., Wu, Z. and Zhu, D., 2024. Core-Periphery Multi-Modality Feature Alignment for Zero-Shot Medical Image Analysis. IEEE Transactions on Medical Imaging. </p>
-                                        <p style="margin-bottom: 1px;"> [5] Huang, Z.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, and Zhu, D., and Hughes, M.C, 2024. InterLUDE: Interactions between Labeled and Unlabeled Data to Enhance Semi-Supervised Learning. ICML.</p>
-										<p style="margin-bottom: 1px;"> [6] Shu, Z.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, Wu, Z., et al, 2024. Real-time Core-Periphery Guided ViT with Smart Data Layout Selection on Mobile Devices. NeurIPS.</p>
-                                        <p style="margin-bottom: 1px;"> [7] Ma, C., Jiang, H., Chen, W., Wu, Z., <b>Yu, X.</b>, et al, 2024. Eye-gaze Guided Multi-modal Alignment Framework for Radiology. NeurIPS.</p>
-										<p style="margin-bottom: 1px;"> [8] <b>Yu, X.</b>, Zhang, L., Wu, Z., et al, 2024. CP-CLIP: Core-Periphery Feature Alignment CLIP for Zero-Shot Medical Image Analysis. MICCAI.</p>
-										<p style="margin-bottom: 1px;"> [9] <b>Yu, X.</b>, Zhang, L., Zhang, J., et al, 2024. Gyri vs. Sulci: Core-Periphery Organization in Functional Brain Networks. MICCAI.</p>
-										<p style="margin-bottom: 1px;"> [10] <b>Yu, X.</b>, Huang, Z., Wang, L., Liu, T., and Zhu, D., 2023. NoisyNN: Exploring the Impact of Information Entropy Change in Learning Systems. arXiv preprint arXiv:2309.10625.</p>
-										<p style="margin-bottom: 1px;"> [11] <b>Yu, X.</b>, Zhu, D. and Liu, T., 2023. Robust Core-Periphery Constrained Transformer for Domain Adaptation. arXiv preprint arXiv:2308.13515.</p>
-							            <p style="margin-bottom: 1px;"> [12] <b>Yu, X.</b>, Zhang, L., Lyu, Y., Liu, T. and Zhu, D., 2023. Supervised Deep Tree in Alzheimer’s Disease. ISBI.</p> 
-										<p style="margin-bottom: 1px;"> [13] <b>Yu, X.</b>, Zhang, L., Zhao, L., Lyu, Y., Liu, T. and Zhu, D., 2022. Disentangling Spatial-Temporal Functional Brain Networks via Twin-Transformers. arXiv preprint arXiv:2204.09225.</p>
-									<!--	<li class="icon solid fa-cubes">Stack small boxes</li>  -->
-										<p style="margin-bottom: 1px;"> [14] <b>Yu, X.</b>, Hu, D., Zhang, L., Huang, Y., Wu, Z., Liu, T., Wang L., Lin W., Zhu D., and Li G., 2022, Longitudinal Infant Functional Connectivity Prediction via Conditional Intensive Triplet Network. MICCAI. <i><strong>(Early Acceptance)</strong></i> </p>
-										<p style="margin-bottom: 1px;"> [15] <b>Yu, X.</b>, Scheel, N., Zhang, L., Zhu, D. C., Zhang, R. and Zhu, D., 2021, Free water in T2 FLAIR white matter hyperintensity lesions. Alzheimer's & Dementia, 17, p.e057398.</p>									
-										<p style="margin-bottom: 1px;"> [16] Lyu, Y., <b>Yu, X.</b>, Zhu, D. and Zhang L., 2022, Classification of Alzheimer's Disease via Vision Transformer. In The 15th PErvasive Technologies Related to Assistive Environments Conference. </p>
-									</ul>
+									<h3>Selected Publications</h3>
+									<p><sup>*</sup> Equal contribution. <u>Underline</u>: student in my group. Full list on <a href="https://scholar.google.com/citations?user=Kc1FjToAAAAJ&hl=en" target="_blank">Google Scholar</a>.</p>
+									<h4>2026</h4>
+									<p style="margin-bottom: 0.4em;">[1] <u>Zhu, J.</u>, Zhang, Y., Ding, J., and <b>Yu, X.</b> <a href="https://arxiv.org/abs/2611.02174" target="_blank">Beyond Unit-Circle Eigenvalues: Invariant Bases for Stable State Space Dynamics</a>. NeurIPS.</p>
+									<p style="margin-bottom: 0.4em;">[2] <u>Zhu, J.</u>, Zhang, Y., Ding, J., and <b>Yu, X.</b> <a href="https://aclanthology.org/2026.emnlp-main.720.pdf" target="_blank">Lexical Perturbations Disrupt LLM Reasoning: An Empirical Study of Attention Diversion</a>. EMNLP.</p>
+									<p style="margin-bottom: 0.4em;">[3] Cheng, H.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, et al. <a href="https://doi.org/10.1609/aaai.v40i5.37317" target="_blank">DCMM-Transformer: Degree-Corrected Mixed-Membership Attention for Medical Imaging</a>. AAAI.</p>
+									<p style="margin-bottom: 1.5em;">[4] Fang, L.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, et al. <a href="https://doi.org/10.1007/s10462-025-11423-3" target="_blank">Knowledge Distillation and Dataset Distillation of Large Language Models: Emerging Trends, Challenges, and Future Directions</a>. Artificial Intelligence Review, 59(1):17.</p>
+									<h4>2025</h4>
+									<p style="margin-bottom: 0.4em;">[5] <b>Yu, X.</b>, Zhang, J., Chen, T., et al. <a href="https://arxiv.org/abs/2507.08839" target="_blank">Domain-Adaptive Diagnosis of Lewy Body Disease with Transferability Aware Transformer</a>. MICCAI.</p>
+									<p style="margin-bottom: 0.4em;">[6] Chen, M., <b>Yu, X.</b>, Zhang, J., et al. <a href="https://arxiv.org/abs/2503.14655" target="_blank">Core-Periphery Principle Guided State Space Model for Functional Connectome Classification</a>. MICCAI.</p>
+									<p style="margin-bottom: 0.4em;">[7] <b>Yu, X.</b>, Zhang, L., Wu, Z., and Zhu, D. Core-Periphery Multi-Modality Feature Alignment for Zero-Shot Medical Image Analysis. IEEE Transactions on Medical Imaging, 44(10):3973-3983.</p>
+									<p style="margin-bottom: 0.4em;">[8] <b>Yu, X.<sup>*</sup></b>, Huang, Z.<sup>*</sup>, and Zhang, Z. <a href="https://arxiv.org/abs/2411.07794" target="_blank">Feature Fusion Transferability Aware Transformer for Unsupervised Domain Adaptation</a>. IEEE/CVF WACV.</p>
+									<p style="margin-bottom: 0.4em;">[9] Zhang, J., <b>Yu, X.</b>, Chen, T., et al. <a href="https://arxiv.org/abs/2503.07640" target="_blank">BrainNet-MoE: Brain-Inspired Mixture-of-Experts Learning for Neurological Disease Identification</a>. IEEE ICDM Workshops.</p>
+									<p style="margin-bottom: 0.4em;">[10] Zhang, J., <b>Yu, X.</b>, Chen, M., et al. <a href="https://arxiv.org/abs/2508.06565" target="_blank">Bridging Brain Connectomes and Clinical Reports for Early Alzheimer's Disease Diagnosis</a>. MLMI Workshop at MICCAI.</p>
+									<p style="margin-bottom: 1.5em;">[11] Zhang, J., <b>Yu, X.</b>, Lyu, Y., et al. <a href="https://arxiv.org/abs/2501.16282" target="_blank">Brain-Adapter: Enhancing Neurological Disorder Analysis with Adapter-Tuning Multimodal Large Language Models</a>. ISBI.</p>
+									<h4>2024</h4>
+									<p style="margin-bottom: 0.4em;">[12] Huang, Z.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, Zhu, D., and Hughes, M.C. <a href="https://arxiv.org/abs/2403.10658" target="_blank">InterLUDE: Interactions between Labeled and Unlabeled Data to Enhance Semi-Supervised Learning</a>. ICML.</p>
+									<p style="margin-bottom: 0.4em;">[13] Shu, Z.<sup>*</sup>, <b>Yu, X.<sup>*</sup></b>, Wu, Z., et al. Real-time Core-Periphery Guided ViT with Smart Data Layout Selection on Mobile Devices. NeurIPS.</p>
+									<p style="margin-bottom: 0.4em;">[14] Ma, C., Jiang, H., Chen, W., Wu, Z., <b>Yu, X.</b>, et al. <a href="https://arxiv.org/abs/2403.12416" target="_blank">Eye-gaze Guided Multi-modal Alignment Framework for Radiology</a>. NeurIPS.</p>
+									<p style="margin-bottom: 0.4em;">[15] <b>Yu, X.</b>, Zhang, L., Wu, Z., et al. CP-CLIP: Core-Periphery Feature Alignment CLIP for Zero-Shot Medical Image Analysis. MICCAI.</p>
+									<p style="margin-bottom: 1.5em;">[16] <b>Yu, X.</b>, Zhang, L., Zhang, J., et al. Gyri vs. Sulci: Core-Periphery Organization in Functional Brain Networks. MICCAI.</p>
+									<h4>2023 and earlier</h4>
+									<p style="margin-bottom: 0.4em;">[17] <b>Yu, X.</b>, Huang, Z., Wang, L., Liu, T., and Zhu, D., 2023. <a href="https://arxiv.org/abs/2309.10625" target="_blank">NoisyNN: Exploring the Impact of Information Entropy Change in Learning Systems</a>. arXiv preprint.</p>
+									<p style="margin-bottom: 0.4em;">[18] <b>Yu, X.</b>, Zhu, D., and Liu, T., 2023. <a href="https://arxiv.org/abs/2308.13515" target="_blank">Robust Core-Periphery Constrained Transformer for Domain Adaptation</a>. arXiv preprint.</p>
+									<p style="margin-bottom: 0.4em;">[19] Liu, Z., Huang, Y., <b>Yu, X.</b>, et al., 2023. <a href="https://arxiv.org/abs/2303.11032" target="_blank">DeID-GPT: Zero-shot Medical Text De-Identification by GPT-4</a>. arXiv preprint.</p>
+									<p style="margin-bottom: 0.4em;">[20] Zhao, L., Zhang, L., Wu, Z., Chen, Y., Dai, H., <b>Yu, X.</b>, et al., 2023. <a href="https://arxiv.org/abs/2303.15935" target="_blank">When Brain-inspired AI Meets AGI</a>. Meta-Radiology.</p>
+									<p style="margin-bottom: 0.4em;">[21] <b>Yu, X.</b>, Zhang, L., Lyu, Y., Liu, T., and Zhu, D., 2023. Supervised Deep Tree in Alzheimer’s Disease. ISBI.</p>
+									<p style="margin-bottom: 0.4em;">[22] <b>Yu, X.</b>, Zhang, L., Zhao, L., Lyu, Y., Liu, T., and Zhu, D., 2022. <a href="https://arxiv.org/abs/2204.09225" target="_blank">Disentangling Spatial-Temporal Functional Brain Networks via Twin-Transformers</a>. arXiv preprint.</p>
+									<p style="margin-bottom: 0.4em;">[23] <b>Yu, X.</b>, Hu, D., Zhang, L., Huang, Y., Wu, Z., Liu, T., Wang, L., Lin, W., Zhu, D., and Li, G., 2022. Longitudinal Infant Functional Connectivity Prediction via Conditional Intensive Triplet Network. MICCAI. <i><strong>(Early Acceptance)</strong></i></p>
+									<p style="margin-bottom: 0.4em;">[24] Lyu, Y., <b>Yu, X.</b>, Zhu, D., and Zhang, L., 2022. Classification of Alzheimer's Disease via Vision Transformer. The 15th PErvasive Technologies Related to Assistive Environments Conference.</p>
+									<p style="margin-bottom: 1.5em;">[25] <b>Yu, X.</b>, Scheel, N., Zhang, L., Zhu, D. C., Zhang, R., and Zhu, D., 2021. Free water in T2 FLAIR white matter hyperintensity lesions. Alzheimer's &amp; Dementia, 17, p.e057398.</p>
 								</div>
 							</section>
 
@@ -99,7 +145,7 @@
 								<!--	<p>Integer eu ante ornare amet commetus vestibulum blandit integer in curae ac faucibus integer non. Adipiscing cubilia elementum integer. Integer eu ante ornare amet commetus.</p> -->
 									<div class="features">
 										<article>
-											<a href="#" class="image"><img src="images/noisynn.png" alt="" /></a>
+											<a href="https://arxiv.org/abs/2309.10625" class="image" target="_blank"><img src="images/noisynn.png" alt="" /></a>
 											<div class="inner">
 												<h4>NoisyNN: Exploring the Impact of Information Entropy Change in Learning Systems (Individual Project)</h4>
 												<p> Triggered by the impressive performance improvement achieved through the addition of noise, I delve deep into the mechanism explaining why adding noise would work by proposing a new learning theory. In this context, I consider additional information beyond the image itself as noise, with the application of this theory being NoisyNN.
@@ -107,14 +153,14 @@
 											</div>
 										</article>
 										<article>
-											<a href="#" class="image"><img src="images/FW_Project.jpg" alt="" /></a>
+											<span class="image"><img src="images/FW_Project.jpg" alt="" /></span>
 											<div class="inner">
 												<h4>Free Water in White Matter Hyperintensity (Collaborate with MSU and UT Southwestern)</h4>
 												<p>We proposed a data processing framework to assess FW distributions in WMH and normal-appearing WM as well as in different WM fiber tracts.</p>
 											</div>
 										</article>
 										<article>
-											<a href="#" class="image"><img src="images/FC_Project.png" alt="" /></a>
+											<span class="image"><img src="images/FC_Project.png" alt="" /></span>
 											<div class="inner">
 												<h4>Longitudinal Functional Connectivity Prediction (Collaborate with UNC)</h4>
 												<p>We proposed a conditional intensive triplet network (CITN) for longitudinal prediction of the dynamic development of infant FC, which can traverse FCs within a long duration and predict the target
@@ -122,7 +168,7 @@
 											</div>
 										</article>
 										<article>
-											<a href="#" class="image"><img src="images/TT_Project.png" alt="" /></a>
+											<a href="https://arxiv.org/abs/2204.09225" class="image" target="_blank"><img src="images/TT_Project.png" alt="" /></a>
 											<div class="inner">
 												<h4>Disentangling Brain Networks using Twin-Transformer (Collaborate with UGA)</h4>
 												<p>We proposed a Twin-Transformers framework to simultaneously infer common and individual functional networks in both spatial and temporal space, in a self-supervised manner.</p>
@@ -130,7 +176,7 @@
 										</article>
 										
 										<article>
-											<a href="#" class="image"><img src="images/GyriSulciProject.jpg" alt="" /></a>
+											<span class="image"><img src="images/GyriSulciProject.jpg" alt="" /></span>
 											<div class="inner">
 												<h4>Exploring core-periphery relationship between Gyri and Sulci (Collaborate with UGA)</h4>
 												<p>We designed a novel Twin-Transformer framework to explore and unveil the unique functional roles of gyri and sulci as well as their relationship and interaction in the whole brain function. </p>
@@ -138,7 +184,7 @@
 										</article>
 										
 										<article>
-											<a href="#" class="image"><img src="images/cp_vit.png" alt="" /></a>
+											<a href="https://arxiv.org/abs/2303.15569" class="image" target="_blank"><img src="images/cp_vit.png" alt="" /></a>
 											<div class="inner">
 												<h4> Instill Core-Periphery Principle into Transformers (Work with UGA) </h4>
 												<p>This work provides novel insights for brain-inspired AI: we can instill the efficient information communication mechanism of BNNs into ANNs by infusing similar organizational principles of BNNs into ANNs.</p>
@@ -148,21 +194,65 @@
 								</div>
 							</section>
 						
+						<!-- Lab -->
+							<section id="lab">
+								<div class="container">
+									<h3>Lab</h3>
+									<h4>Current Students</h4>
+									<ul>
+										<li>Jiaqian Zhu, Ph.D. student (Fall 2025 - present)</li>
+										<li>Wenbo Deng, Ph.D. student (Fall 2026 - present)</li>
+										<li>Michael Hotra, Ph.D. student (from Spring 2027), co-supervised with Dr. Grace Guirong Yan</li>
+									</ul>
+									<h4>Former Students</h4>
+									<ul>
+										<li>Tengrui Kong, M.S. student (Spring 2026)</li>
+									</ul>
+									<h4>Funding</h4>
+									<ul>
+										<li>AI-Driven Multi-Mission Data Fusion for Next-Generation Astrophysical Discovery, Missouri S&amp;T OVCRI Seed Funding, PI</li>
+										<li>Enhancing CAPTCHA Security with AI-Driven Analysis and Adaptive Defense Strategies, Missouri S&amp;T OVCRI Seed Funding, Co-PI</li>
+									</ul>
+								</div>
+							</section>
+
+						<!-- Teaching -->
+							<section id="teaching">
+								<div class="container">
+									<h3>Teaching</h3>
+									<ul>
+										<li>BIO SCI 5323 / COMP SCI 5700: Bioinformatics, Spring 2027</li>
+										<li>COMP SCI 5420: Introduction to Machine Learning, Fall 2025, Fall 2026 (in-person and online)</li>
+										<li>COMP SCI 3402: Introduction to Data Science, Spring 2026</li>
+									</ul>
+								</div>
+							</section>
+
 						<!-- Reviewer -->
 							<section id="Reviewer">
 								<div class="container">
 									<h3>Professional Activity </h3>
-									<h4>Reviewer</h4>
-									<p> -International Conference on Machine Learning 2025 <br /> 
-									   -The 40th Annual AAAI Conference on Artificial Intelligence <br /> 
-									   -IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) <br /> 
-									   -IEEE International Symposium on Biomedical Imaging 2025   <br />
-									   -IEEE/CVF Winter Conference on Applications of Computer Vision 2025   <br />
-									   -Medical Image Computing and Computer Assisted Interventions 2021, 2023, 2024 <br /> 
-									   -Cerebral Cortex   <br />
-								           -Medical Image Analysis   <br />
-								           -Frontiers in Neuroimaging    <br />
-									   -Frontiers in Neuroscience   </p>						   
+									<h4>Invited Talks and Organization</h4>
+									<p>-Keynote Speaker, AI4BioSig Workshop at IEEE BIBM 2026 <br />
+									   -Travel Grant Chair, Central Area Networking and Security Workshop (CANSec) 2026 <br />
+									   -Tutorial Organizer, "Introduction to Cortical 3-hinge Gyral Pattern," IEEE ISBI 2025</p>
+									<h4>Conference Reviewer</h4>
+									<p>-IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) 2026 <br />
+									   -International Conference on Learning Representations (ICLR) 2026 <br />
+									   -European Conference on Computer Vision (ECCV) 2026 <br />
+									   -AAAI Conference on Artificial Intelligence 2026 <br />
+									   -International Conference on Machine Learning (ICML) 2025 <br />
+									   -IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) 2025 <br />
+									   -IEEE International Symposium on Biomedical Imaging (ISBI) 2024, 2025 <br />
+									   -Medical Image Computing and Computer Assisted Interventions (MICCAI) 2021-2024, 2026</p>
+									<h4>Journal Reviewer</h4>
+									<p>-IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS) <br />
+									   -Medical Image Analysis <br />
+									   -Imaging Neuroscience <br />
+									   -Cerebral Cortex <br />
+									   -Meta-Radiology <br />
+									   -Frontiers in Neuroimaging <br />
+									   -Frontiers in Neuroscience</p>
 									<h4>Internship</h4>
 									<p>-Research Intern, The University of North Carolina at Chapel Hill, Chapel Hill, NC, June-August 2021   <br /> 
 									   -Data Science Intern, Epsilon, Remote, May-August 2023   <br /> 
