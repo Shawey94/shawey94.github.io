@@ -134,6 +134,8 @@ dialog::backdrop { background: rgb(12 24 28 / .75); }
 .shots figcaption { margin: .35rem 0 .5rem; font-size: .95rem; }
 .shots img { width: auto; max-width: 100%; height: auto; max-height: 78vh; }
 
+.places .lists { display: block; }
+
 @media (max-width: 64rem) {
 	.lead-line { display: none; }
 	.pins { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: .75rem; margin-top: 1rem; }
