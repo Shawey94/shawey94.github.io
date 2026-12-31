@@ -14,7 +14,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Xiaowei Yu is an Assistant Professor of Computer Science at Missouri University of Science and Technology, working on AI and AI for science.">
 	<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=18">
+	<link rel="stylesheet" href="assets/css/site.css?v=19">
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
@@ -218,15 +218,6 @@
 			const text = n(d.total, "visitor", "visitors") + " from " + n(d.countries.length, "country", "countries");
 			if (!list) { sum.textContent = text; return; }
 			sum.textContent = text + " since December 31, 2026.";
-			const top = Math.max(...d.countries.map(c => c.users));
-			d.countries.forEach(c => {
-				const p = document.querySelector('.world [data-c="' + c.code + '"]');
-				if (!p) return;
-				p.style.stroke = "color-mix(in oklab, var(--juniper) " + Math.round(45 + 55 * Math.sqrt(c.users / top)) + "%, #a9c9c1)";
-				const t = document.createElementNS("http://www.w3.org/2000/svg", "title");
-				t.textContent = c.name + ": " + n(c.users, "visitor", "visitors");
-				p.append(t);
-			});
 			list.replaceChildren(...d.countries.slice(0, 8).map(c => {
 				const li = document.createElement("li"), b = document.createElement("b"), i = document.createElement("span"), s = document.createElement("small");
 				b.textContent = c.name; i.textContent = c.users.toLocaleString("en-US");
@@ -234,6 +225,28 @@
 				li.append(b, i, s);
 				return li;
 			}));
+			// light only the dots of the states or provinces visitors came from
+			const at = await (await fetch("assets/visitor-regions.json")).json(), map = document.querySelector(".world");
+			const key = r => r.normalize("NFD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/['`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+				.replace(/^(state of|province of|county|region of|city of|the) /, "")
+				.replace(/ (do|si|shi|sheng|state|province|prefecture|city|county|region|district|governorate|oblast|krai|department|parish|voivodeship|municipality|special administrative region|autonomous region|metropolitan city|community development council)$/, "").trim();
+			const lit = [];
+			d.countries.forEach(c => {
+				const here = at[c.code];
+				if (!here) return;
+				(c.regions.length ? c.regions : [["", c.users]]).forEach(([r, users]) =>
+					lit.push({ name: r && r !== c.name ? r + ", " + c.name : c.name, users, dots: here[key(r)] || here[""] }));
+			});
+			const top = Math.max(...lit.map(l => l.users));
+			lit.sort((a, b) => a.users - b.users).forEach(l => {
+				const p = document.createElementNS("http://www.w3.org/2000/svg", "path"), t = document.createElementNS("http://www.w3.org/2000/svg", "title");
+				p.setAttribute("class", "lit");
+				p.setAttribute("d", l.dots.map(([x, y]) => "M" + x + " " + y + "h0").join(""));
+				p.style.stroke = "color-mix(in oklab, var(--juniper) " + Math.round(55 + 45 * Math.sqrt(l.users / top)) + "%, #a9c9c1)";
+				t.textContent = l.name + ": " + n(l.users, "visitor", "visitors");
+				p.append(t);
+				map.append(p);
+			});
 		})();
 	</script>
 </body>
