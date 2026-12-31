@@ -114,12 +114,8 @@ abbr { text-decoration: none; font-weight: 600; }
 .band .lists h3 { margin-top: .5rem; }
 .band h3.tri::before { width: 0; height: 0; border-radius: 0; background: none; border: .45rem solid transparent; border-top: 0; border-bottom: .8rem solid var(--ochre); }
 
-.outdoors { position: relative; background: #24343c; color: #fff; }
-.outdoors img { width: 100%; height: clamp(22rem, 46vw, 34rem); object-fit: cover; object-position: 50% 62%; }
-.outdoors div { max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 2.5rem; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 3rem; }
-@media (min-width: 74rem) { .outdoors div { padding-inline: 0; } }
-.outdoors p { max-width: 40rem; }
-.motto { grid-column: 2; font-size: 1.25rem; letter-spacing: .1em; }
+#hobbies p { max-width: 42rem; }
+.motto { margin-top: .75rem; font-size: 1.25rem; letter-spacing: .1em; }
 
 footer { max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter) 3rem; display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; align-items: end; color: var(--soft); }
 @media (min-width: 74rem) { footer { padding-inline: 0; } }
@@ -155,9 +151,8 @@ dialog::backdrop { background: rgb(12 24 28 / .75); }
 	html { scroll-padding-top: 1rem; }
 	.top { position: static; }
 	.top .off-duty { padding-left: 0; border-left: 0; }
-	.intro, .inner, main > section:not(.band), .outdoors div { grid-template-columns: minmax(0, 1fr); }
+	.intro, .inner, main > section:not(.band) { grid-template-columns: minmax(0, 1fr); }
 	.face { width: 9rem; min-height: 0; aspect-ratio: 1; }
-	.motto { grid-column: 1; }
 }
 @media (max-width: 36rem) {
 	.news li, .pubs li, .rows li, .rows li { grid-template-columns: minmax(0, 1fr); }
@@ -172,4 +167,4 @@ dialog::backdrop { background: rgb(12 24 28 / .75); }
 	.lists div + div { margin-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media print { .top, .outdoors img, .counter { display: none; } }
+@media print { .top, .counter { display: none; } }
