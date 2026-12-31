@@ -86,7 +86,24 @@ main > section:not(.band) + section { border-top: 1px solid var(--rule); }
 .plain li + li { margin-top: .2rem; }
 abbr { text-decoration: none; font-weight: 600; }
 
-.outdoors { position: relative; margin-top: 1.5rem; background: #24343c; color: #fff; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter); }
+@media (min-width: 74rem) { .wrap { padding-inline: 0; } }
+.places { margin-top: 1.5rem; }
+.places .lead { max-width: 42rem; }
+.usmap { width: 100%; margin: 1.5rem 0 1rem; }
+.usmap .off { fill: #fff; }
+.usmap .on { fill: #a9c9c1; }
+.usmap .lines { fill: none; stroke: var(--mist); stroke-width: 1.2; stroke-linejoin: round; }
+.usmap .city { fill: var(--juniper); }
+.usmap .park { fill: var(--ochre); stroke: #fff; stroke-width: 1; }
+.usmap text { font-size: 13px; }
+.usmap .lc text { font-weight: 500; }
+.usmap .lp text { font-weight: 700; }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
+.band .lists h3 { margin-top: .5rem; }
+.band h3.tri::before { width: 0; height: 0; border-radius: 0; background: none; border: .45rem solid transparent; border-top: 0; border-bottom: .8rem solid var(--ochre); }
+
+.outdoors { position: relative; background: #24343c; color: #fff; }
 .outdoors img { width: 100%; height: clamp(22rem, 46vw, 34rem); object-fit: cover; object-position: 50% 62%; }
 .outdoors div { max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 2.5rem; display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: .75rem 3rem; }
 @media (min-width: 74rem) { .outdoors div { padding-inline: 0; } }
@@ -105,7 +122,11 @@ footer { max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter) 3
 }
 @media (max-width: 36rem) {
 	.news li, .pubs li, .rows li, .rows li { grid-template-columns: minmax(0, 1fr); }
-	.two { grid-template-columns: minmax(0, 1fr); }
+	.two, .lists { grid-template-columns: minmax(0, 1fr); }
+	.usmap text { display: none; }
+	.usmap circle { r: 7px; }
+	.usmap .park { stroke: var(--ochre); stroke-width: 7; stroke-linejoin: round; }
+	.lists div + div { margin-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .top, .outdoors img, .counter { display: none; } }
