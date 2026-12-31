@@ -33,7 +33,7 @@ sup { font-size: .7em; line-height: 0; }
 .home { font-weight: 700; }
 .top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; font-size: 1rem; }
 
-.intro { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.intro { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 7vw, 5.5rem) var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 @media (min-width: 74rem) { .intro { padding-inline: 0; } }
 .intro img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 30%; }
 h1 { font-size: clamp(2.75rem, 7vw, 4.75rem); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
@@ -117,7 +117,7 @@ footer { max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter) 3
 	html { scroll-padding-top: 1rem; }
 	.top { position: static; }
 	.intro, .inner, main > section:not(.band), .outdoors div { grid-template-columns: minmax(0, 1fr); }
-	.intro img { max-width: 20rem; order: -1; aspect-ratio: 1; }
+	.intro img { max-width: 10rem; order: -1; aspect-ratio: 1; }
 	.motto { grid-column: 1; }
 }
 @media (max-width: 36rem) {
