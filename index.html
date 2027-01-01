@@ -14,7 +14,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Xiaowei Yu is an Assistant Professor of Computer Science at Missouri University of Science and Technology, working on AI and AI for science.">
 	<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="assets/css/site.css?v=19">
+	<link rel="stylesheet" href="assets/css/site.css?v=20">
 </head>
 <body>
 	<a class="skip" href="#main">Skip to content</a>
@@ -218,14 +218,27 @@
 			const text = n(d.total, "visitor", "visitors") + " from " + n(d.countries.length, "country", "countries");
 			if (!list) { sum.textContent = text; return; }
 			sum.textContent = text + " since December 31, 2026.";
-			list.replaceChildren(...d.countries.slice(0, 8).map(c => {
-				const li = document.createElement("li"), b = document.createElement("b"), i = document.createElement("span"), s = document.createElement("small");
-				b.textContent = c.name; i.textContent = c.users.toLocaleString("en-US");
-				const more = c.regions.length - 10;
-				s.textContent = c.regions.slice(0, 10).map(r => r[0]).join(", ") + (more > 0 ? ", and " + more + " more" : "");
-				li.append(b, i, s);
+			// one row per country; rows with many places open on click
+			const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+			list.replaceChildren(...d.countries.map((c, i) => {
+				const li = el("li"), names = c.regions.map(r => r[0]), many = names.length > 3;
+				const row = [el("b", c.name), el("span", c.users.toLocaleString("en-US"))];
+				if (many) {
+					const box = el("details"), head = el("summary"), few = el("small", names.slice(0, 3).join(", ") + " ", "few");
+					few.append(el("u", "and " + (names.length - 3) + " more"));
+					head.append(...row, few);
+					box.append(head, el("small", names.join(", ")));
+					li.append(box);
+				} else li.append(...row, el("small", names.join(", ")));
+				li.hidden = i >= 8;
 				return li;
 			}));
+			if (d.countries.length > 8) {
+				const all = el("button", "Show all " + d.countries.length + " countries", "show-all");
+				all.type = "button";
+				all.onclick = () => { [...list.children].forEach(x => x.hidden = false); all.remove(); };
+				list.after(all);
+			}
 			// light only the dots of the states or provinces visitors came from
 			const at = await (await fetch("assets/visitor-regions.json")).json(), map = document.querySelector(".world");
 			const key = r => r.normalize("NFD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/['`.]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
