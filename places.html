@@ -97,7 +97,8 @@
 			list.replaceChildren(...d.countries.slice(0, 8).map(c => {
 				const li = document.createElement("li"), b = document.createElement("b"), i = document.createElement("span"), s = document.createElement("small");
 				b.textContent = c.name; i.textContent = c.users.toLocaleString("en-US");
-				s.textContent = c.regions.slice(0, 3).map(r => r[0]).join(", ");
+				const more = c.regions.length - 10;
+				s.textContent = c.regions.slice(0, 10).map(r => r[0]).join(", ") + (more > 0 ? ", and " + more + " more" : "");
 				li.append(b, i, s);
 				return li;
 			}));
